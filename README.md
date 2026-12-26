@@ -26,14 +26,14 @@ am stärksten, der Median ist dort unsicher. Mit diesen Einschränkungen gegenü
 
 ## Modell
 
-* **Spiel:** N Personen (ungerade), je Runde wählt jede Seite +1 oder −1. Die kleinere Seite gewinnt; A ist die Differenz der Seiten und immer ungerade.
+* **Spiel:** N Personen (ungerade), je Runde wählt jede Person eine Seite, +1 oder −1. Die kleinere Seite gewinnt; A ist die Differenz der Seiten und immer ungerade.
 * **Strategien:** jede Person hat S zufällige Tabellen. Eine Tabelle nennt zu jeder der 2^M Lagen (den letzten M Gewinnerseiten) eine Seite. Sie ist einmal gezogen und bleibt fest.
 * **Wahl:** jede Person spielt die Strategie mit den meisten Punkten (Gleichstand: Münze, in jeder Runde neu). Nach jeder Runde bekommt **jede** Strategie, auch die nicht gespielte,
   einen Punkt, wenn sie auf die Gewinnerseite gezeigt hätte, sonst einen Minuspunkt. Die Punkte starten bei null.
 * **Schieflage:** ⟨A²⟩ / N im Mittel über die Messrunden. Beim Münzwurf ist sie genau 1 (Erwartungswert). Kleiner als 1: die Seiten sind im quadratischen Mittel ausgeglichener, in der Regel gewinnen dann auch mehr Personen (⟨A²⟩ und die Zahl der Gewinner können in einzelnen Läufen gegenläufig sein, dann aber nur knapp). Größer als 1: die Seiten sind häufiger stark ungleich besetzt.
 * **Gewinner je Runde:** (N − |A|) / 2 Personen stehen auf der kleineren Seite. Beim Münzwurf ist ihr Anteil 1/2 − C(N−1, (N−1)/2) / 2^N, exakt (bei N = 101: 46,0 %).
 * **Kenngröße α = 2^M / N:** Zahl der möglichen Lagen geteilt durch die Zahl der Personen.
-* **Zufällige Lage (Schalter):** statt der echten letzten Gewinnerseiten bekommt jede Strategie in jeder Runde eine zufällig gezogene Lage.
+* **Zufällige Lage (Schalter):** statt der echten letzten Gewinnerseiten wird in jeder Runde eine Lage gezogen, dieselbe für alle Personen und Strategien.
 
 ## Methodik
 
@@ -66,7 +66,7 @@ Münzwurf: Schieflage 1 und Gewinnquote 46,0 %.
 | 9 | 5,07 | 0,74 | 0,69 bis 0,78 | 100 von 100 | 46,6 % | 43,5 % bis 50,6 % |
 | 10 | 10,14 | 0,86 | 0,83 bis 0,90 | 100 von 100 | 46,3 % | 44,2 % bis 48,9 % |
 
-Bei 101 Personen und 2 Strategien (Median über 100 Zufalls-Seeds) ist die Schieflage bei M = 1 bis 4 größer als beim Münzwurf (am größten bei M = 1: 8,73), bei M = 5 bis 10 kleiner. Am kleinsten ist sie bei M = 6 (0,23). An der Grenze (M = 4) liegt der Median über 1, doch in 8 von 100 Seeds ist die Schieflage kleiner als 1. Am stärksten streuen die Zufalls-Seeds bei M = 5 (10. bis 90. Perzentil: 0,11 bis 0,66); dort ist auch der Median unsicher (95-%-Bereich 0,16 bis 0,40). Bei 101 Personen und 2 Strategien ist kleines Gedächtnis also **schlechter als Würfeln**, mittleres **deutlich besser**, und sehr großes nähert sich dem Münzwurf wieder an, ohne ihn bei M = 10 zu erreichen („klein“ und „groß“ hängen an 2^M / N, siehe 2.).
+Bei 101 Personen und 2 Strategien (Median über 100 Zufalls-Seeds) ist die Schieflage bei M = 1 bis 4 größer als beim Münzwurf (am größten bei M = 1: 8,73), bei M = 5 bis 10 kleiner. Am kleinsten ist sie bei M = 6 (0,23). An der Grenze (M = 4) liegt der Median über 1, doch in 8 von 100 Seeds ist die Schieflage kleiner als 1. Am stärksten streuen die Zufalls-Seeds bei M = 5, gemessen am Verhältnis von 90. zu 10. Perzentil (10. bis 90. Perzentil: 0,11 bis 0,66); dort ist auch der Median unsicher (95-%-Bereich 0,16 bis 0,40). Bei 101 Personen und 2 Strategien ist kleines Gedächtnis also **schlechter als Würfeln**, mittleres **deutlich besser**, und sehr großes nähert sich dem Münzwurf wieder an, ohne ihn bei M = 10 zu erreichen („klein“ und „groß“ hängen an 2^M / N, siehe 2.).
 
 **2. Es zählt vor allem 2^M / N** (S = 2, echter Verlauf, Median der Schieflage je Gruppengröße):
 

@@ -47,9 +47,22 @@ Jeden Tag wählen viele Personen **ohne Absprache** eine von zwei Seiten, etwa z
 Die Frage dieser Demo: **Verteilen sich die Personen besser als per Münzwurf, wenn jede nach den Erfahrungen der letzten Tage entscheidet?**
 Hauptregler ist das **Gedächtnis**: wie viele der letzten Gewinnerseiten die Personen für ihre Entscheidung heranziehen.
 
-Weiter unten: **Messreihen über viele Zufalls-Seeds** (🔬), **🚧 Wo die Annahmen enden** und **📐 Mathematische Formulierung**.
+Wer zuerst ohne Fachwörter lesen will, öffnet **💬 In einfachen Worten**. Weiter unten: **Messreihen über viele Zufalls-Seeds** (🔬), **🚧 Wo die Annahmen enden** und **📐 Mathematische Formulierung**.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/minderheitenspiel-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Stellen Sie sich zwei Strecken zur Arbeit vor. Jeden Morgen wählt jede Person eine davon, ohne sich abzusprechen, und wer auf der **leereren** Strecke fährt, hat gewonnen. Jede Person hat ein paar einfache Regeln der Art: Wenn zuletzt diese Seite gewonnen hat, nimm jene. Sie folgt der Regel, die sich bisher am besten bewährt hat.
+
+Die Demo vergleicht das mit dem Münzwurf und zeigt, dass es auf das Gedächtnis ankommt: Bei 101 Personen mit je zwei solchen Regelsätzen werden mit sehr kurzem Gedächtnis die beiden Seiten viel ungleicher als beim Würfeln, mit mittlerem deutlich ausgeglichener. Gerechnet wird ein Modell, keine Verkehrsprognose.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/minderheitenspiel-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 
 with st.expander("So funktioniert das Minderheitenspiel", expanded=True):
     st.markdown(
@@ -79,7 +92,7 @@ with st.sidebar:
                   help="Wie viele Personen mitspielen. Es sind nur ungerade Zahlen möglich: bei gerader Zahl könnte es unentschieden stehen.")
     s = st.slider("Strategien je Person S", *bounds("s_slider"), key="s_slider", help="Wie viele zufällige Strategien jede Person zur Auswahl hat.")
     zufall = st.toggle("Lage zufällig ziehen statt echtem Verlauf", key="zufall_toggle",
-                       help="Aus: die Strategien bekommen die tatsächlich letzten Gewinnerseiten. An: sie bekommen in jeder Runde eine zufällig gezogene Lage.")
+                       help="Aus: die Strategien bekommen die tatsächlich letzten Gewinnerseiten. An: in jeder Runde wird eine Lage gezogen, dieselbe für alle.")
     seed = st.number_input("Zufalls-Seed", *bounds("seed_input"), key="seed_input", step=1)
     st.button("🎲 Neu würfeln", width="stretch", on_click=randomize_seed)
 
@@ -162,7 +175,7 @@ st.plotly_chart(build_zufall(echt, zuf), width="stretch", key="zufall_chart")
 vz = ev.zufall_vergleich(echt, zuf)
 art, text = ev.verdict_zufall(vz)
 getattr(st, art)(text)
-st.caption("Zufällige Lage heißt: jede Strategie bekommt in jeder Runde eine neu gezogene Lage statt der echten letzten Gewinnerseiten. Die vorgelegte Lage hat dann nichts mehr mit dem Spielverlauf zu tun; die Punkte der Strategien zählen weiter die echten Ergebnisse.")
+st.caption("Zufällige Lage heißt: in jeder Runde wird statt der echten letzten Gewinnerseiten eine Lage gezogen, dieselbe für alle Personen und Strategien. Die vorgelegte Lage hat dann nichts mehr mit dem Spielverlauf zu tun; die Punkte der Strategien zählen weiter die echten Ergebnisse.")
 
 st.markdown("---")
 
@@ -212,6 +225,7 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/minderheitenspiel-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind $N$ Personen (ungerade), je $S$ Strategien und das Gedächtnis $M$; gesucht ist, wie schief die beiden Seiten im Dauerzustand sind.
@@ -225,6 +239,12 @@ with st.expander("📐 Mathematische Formulierung"):
 | $A_t$ | Personen auf Seite $+1$ minus Personen auf Seite $-1$ in Runde $t$ |
 | $w_t$ | Gewinnerseite in Runde $t$ |
 
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/minderheitenspiel-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
+    st.markdown(
+        r"""
 **Runde $t$.** Person $i$ spielt $s_i(t) = \arg\max_s U_{i,s}(t)$ (bei Gleichstand entscheidet eine Münze) und wählt $a_i(t) = f_{i,s_i(t)}(\mu_t)$. Dann ist
 $A_t = \sum_i a_i(t)$ (ungerade, wegen ungerader $N$), die kleinere Seite gewinnt: $w_t = -\operatorname{sign}(A_t)$.
 
